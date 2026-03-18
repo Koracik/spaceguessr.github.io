@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Guessr</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell"></div>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <p class="brand-kicker">Space Challenge</p>
+          <h1>Space Guessr</h1>
+        </div>
+        <div class="scoreboard" role="status" aria-live="polite">
+          <span class="pill" id="roundInfo">Раунд 1 / 5</span>
+          <span class="pill" id="totalScore">Очки: 0</span>
+          <span class="pill" id="bestScore">Рекорд: 0</span>
+        </div>
+      </header>
+
+      <div class="round-progress" aria-hidden="true">
+        <div id="roundProgressBar" class="round-progress-bar"></div>
+      </div>
+
+      <main class="layout">
+        <section class="object-card">
+          <h2 id="objectTitle" class="object-title">Объект</h2>
+          <p id="objectHint" class="hint"></p>
+          <img id="objectImage" src="" alt="Космический объект" />
+          <p class="instruction">
+            Отметьте на карте участок неба, где находится этот объект.
+          </p>
+          <p id="objectCredit" class="credit"></p>
+          <p id="imageStatus" class="image-status" aria-live="polite"></p>
+        </section>
+
+        <section class="map-card">
+          <div class="map-header">
+            <h3>Небесная карта (RA/Dec)</h3>
+            <div class="map-meta">
+              <label for="difficultySelect">Сложность</label>
+              <select id="difficultySelect">
+                <option value="easy">Лёгкая</option>
+                <option value="normal" selected>Нормальная</option>
+                <option value="hard">Сложная</option>
+              </select>
+              <span id="timerInfo">Таймер: --</span>
+              <button id="confirmBtn" disabled>Подтвердить выбор</button>
+            </div>
+          </div>
+          <div id="skyMap" class="sky-map" aria-label="Карта неба" role="img">
+            <svg id="answerOverlay" class="answer-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path id="answerArc" class="answer-arc" d=""></path>
+            </svg>
+          </div>
+          <div class="result-row">
+            <p id="feedback" class="feedback">Сделайте клик по карте для выбора.</p>
+            <button id="nextBtn" class="next-cta" disabled>Следующий раунд</button>
+          </div>
+          <p id="roundState" class="round-state">Сделайте выбор и подтвердите ответ.</p>
+        </section>
+      </main>
+
+      <footer class="controls">
+        <button id="restartBtn" class="ghost">Начать заново</button>
+        <p class="shortcut-hint">Enter: подтвердить/дальше · R: новая игра</p>
+      </footer>
+    </div>
+
+    <script
+      src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js"
+      charset="utf-8"
+    ></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
